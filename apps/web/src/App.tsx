@@ -22,7 +22,7 @@ export default function App() {
   const [copied, setCopied] = useState(false);
   const [lastChecked, setLastChecked] = useState("");
 
-  const words = useMemo(() => text.trim() ? text.trim().split(/\\s+/).length : 0, [text]);
+  const words = useMemo(() => text.trim() ? text.trim().split(/\s+/).length : 0, [text]);
   const activeIssue = selected !== null ? result?.issues[selected] : undefined;
 
   async function checkGrammar(value = text) {
