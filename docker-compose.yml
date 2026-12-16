@@ -33,6 +33,8 @@ services:
       context: ./apps/web
     container_name: privatewrite-web
     restart: unless-stopped
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:8000
     ports:
       - "127.0.0.1:5173:5173"
     depends_on:
