@@ -1,0 +1,39 @@
+services:
+  languagetool:
+    image: erikvl87/languagetool:latest
+    container_name: privatewrite-languagetool
+    restart: unless-stopped
+    environment:
+      - Java_Xms=256m
+      - Java_Xmx=1g
+    expose:
+      - "8010"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: privatewrite-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      LANGUAGETOOL_URL: http://languagetool:8010
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - languagetool
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./apps/web
+    container_name: privatewrite-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - backend
